@@ -1,17 +1,17 @@
-import { Head, Link, useForm } from "@inertiajs/react";
-import type { FormEvent } from "react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Head, Link, useForm } from '@inertiajs/react';
+import type { FormEvent } from 'react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from "@/components/ui/select";
-import { showErrorToast, showLoadingToast } from "@/hooks/use-flash-toast";
+} from '@/components/ui/select';
+import { showErrorToast, showLoadingToast } from '@/hooks/use-flash-toast';
 
 interface Props {
     categories: string[];
@@ -19,20 +19,20 @@ interface Props {
 
 export default function Create({ categories }: Props) {
     const { data, setData, post, processing, errors, reset } = useForm({
-        sku: "",
-        name: "",
-        category: "",
-        price: "",
-        stock: "",
-        description: "",
+        sku: '',
+        name: '',
+        category: '',
+        price: '',
+        stock: '',
+        description: '',
     });
 
     const submit = (e: FormEvent) => {
         e.preventDefault();
 
-        post("/products", {
-            onStart: () => showLoadingToast("Menyimpan product..."),
-            onError: () => showErrorToast("Periksa kembali isian form"),
+        post('/products', {
+            onStart: () => showLoadingToast('Menyimpan product...'),
+            onError: () => showErrorToast('Periksa kembali isian form'),
         });
     };
 
@@ -64,7 +64,7 @@ export default function Create({ categories }: Props) {
                                     className="h-9 rounded-md"
                                     value={data.sku}
                                     onChange={(e) =>
-                                        setData("sku", e.target.value)
+                                        setData('sku', e.target.value)
                                     }
                                 />
                                 {errors.sku && (
@@ -80,7 +80,7 @@ export default function Create({ categories }: Props) {
                                     className="h-9 rounded-md"
                                     value={data.name}
                                     onChange={(e) =>
-                                        setData("name", e.target.value)
+                                        setData('name', e.target.value)
                                     }
                                 />
                                 {errors.name && (
@@ -95,7 +95,7 @@ export default function Create({ categories }: Props) {
                                 <Select
                                     value={data.category}
                                     onValueChange={(value) =>
-                                        setData("category", value)
+                                        setData('category', value)
                                     }
                                 >
                                     <SelectTrigger className="h-9! w-full rounded-md">
@@ -127,7 +127,7 @@ export default function Create({ categories }: Props) {
                                     min={0}
                                     value={data.price}
                                     onChange={(e) =>
-                                        setData("price", e.target.value)
+                                        setData('price', e.target.value)
                                     }
                                 />
                                 {errors.price && (
@@ -145,7 +145,7 @@ export default function Create({ categories }: Props) {
                                     min={0}
                                     value={data.stock}
                                     onChange={(e) =>
-                                        setData("stock", e.target.value)
+                                        setData('stock', e.target.value)
                                     }
                                 />
                                 {errors.stock && (
@@ -161,7 +161,7 @@ export default function Create({ categories }: Props) {
                                     className="min-h-24 w-full rounded-md border border-input bg-transparent px-2.5 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
                                     value={data.description}
                                     onChange={(e) =>
-                                        setData("description", e.target.value)
+                                        setData('description', e.target.value)
                                     }
                                 />
                                 {errors.description && (
@@ -199,12 +199,12 @@ export default function Create({ categories }: Props) {
 Create.layout = {
     breadcrumbs: [
         {
-            title: "Products Management",
-            href: "/products",
+            title: 'Products Management',
+            href: '/products',
         },
         {
-            title: "Tambah Product",
-            href: "/products/create",
+            title: 'Tambah Product',
+            href: '/products/create',
         },
     ],
 };

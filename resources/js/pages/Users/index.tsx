@@ -1,25 +1,25 @@
-import { Head, Link, router } from "@inertiajs/react";
-import { Plus, Search } from "lucide-react";
-import type { MouseEvent } from "react";
-import { useState } from "react";
-import DeleteUserButton from "@/components/delete-user-button";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Head, Link, router } from '@inertiajs/react';
+import { Plus, Search } from 'lucide-react';
+import type { MouseEvent } from 'react';
+import { useState } from 'react';
+import DeleteUserButton from '@/components/delete-user-button';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
     Card,
     CardContent,
     CardDescription,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+} from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
 import {
     Pagination,
     PaginationContent,
     PaginationItem,
     PaginationNext,
     PaginationPrevious,
-} from "@/components/ui/pagination";
+} from '@/components/ui/pagination';
 import {
     Table,
     TableBody,
@@ -27,7 +27,7 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-} from "@/components/ui/table";
+} from '@/components/ui/table';
 
 type User = {
     id: number;
@@ -50,7 +50,7 @@ interface Props {
 }
 
 export default function Index({ users, filters }: Props) {
-    const [search, setSearch] = useState(filters.search ?? "");
+    const [search, setSearch] = useState(filters.search ?? '');
 
     const goToPage = (e: MouseEvent, url: string | null) => {
         e.preventDefault();
@@ -88,7 +88,7 @@ export default function Index({ users, filters }: Props) {
                                         setSearch(value);
 
                                         router.get(
-                                            "/users",
+                                            '/users',
                                             { search: value },
                                             {
                                                 preserveState: true,
@@ -166,7 +166,7 @@ export default function Index({ users, filters }: Props) {
                                                             Edit
                                                         </Button>
                                                     </Link>
-                                                    {user.role !== "admin" && (
+                                                    {user.role !== 'admin' && (
                                                         <DeleteUserButton
                                                             userId={user.id}
                                                         />
@@ -181,7 +181,7 @@ export default function Index({ users, filters }: Props) {
 
                         <div className="flex items-center justify-between">
                             <p className="text-sm text-muted-foreground">
-                                Halaman {users.current_page} dari{" "}
+                                Halaman {users.current_page} dari{' '}
                                 {users.last_page}
                             </p>
 
@@ -189,12 +189,12 @@ export default function Index({ users, filters }: Props) {
                                 <PaginationContent>
                                     <PaginationItem>
                                         <PaginationPrevious
-                                            href={users.prev_page_url ?? "#"}
+                                            href={users.prev_page_url ?? '#'}
                                             aria-disabled={!users.prev_page_url}
                                             className={
                                                 !users.prev_page_url
-                                                    ? "pointer-events-none opacity-50"
-                                                    : ""
+                                                    ? 'pointer-events-none opacity-50'
+                                                    : ''
                                             }
                                             onClick={(e) =>
                                                 goToPage(e, users.prev_page_url)
@@ -203,12 +203,12 @@ export default function Index({ users, filters }: Props) {
                                     </PaginationItem>
                                     <PaginationItem>
                                         <PaginationNext
-                                            href={users.next_page_url ?? "#"}
+                                            href={users.next_page_url ?? '#'}
                                             aria-disabled={!users.next_page_url}
                                             className={
                                                 !users.next_page_url
-                                                    ? "pointer-events-none opacity-50"
-                                                    : ""
+                                                    ? 'pointer-events-none opacity-50'
+                                                    : ''
                                             }
                                             onClick={(e) =>
                                                 goToPage(e, users.next_page_url)
@@ -228,8 +228,8 @@ export default function Index({ users, filters }: Props) {
 Index.layout = {
     breadcrumbs: [
         {
-            title: "Users Management",
-            href: "/users",
+            title: 'Users Management',
+            href: '/users',
         },
     ],
 };

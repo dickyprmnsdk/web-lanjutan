@@ -1,25 +1,25 @@
-import { Head, Link, router } from "@inertiajs/react";
-import { Plus, Search } from "lucide-react";
-import type { MouseEvent } from "react";
-import { useState } from "react";
-import DeleteProductButton from "@/components/delete-product-button";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Head, Link, router } from '@inertiajs/react';
+import { Plus, Search } from 'lucide-react';
+import type { MouseEvent } from 'react';
+import { useState } from 'react';
+import DeleteProductButton from '@/components/delete-product-button';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
     Card,
     CardContent,
     CardDescription,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+} from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
 import {
     Pagination,
     PaginationContent,
     PaginationItem,
     PaginationNext,
     PaginationPrevious,
-} from "@/components/ui/pagination";
+} from '@/components/ui/pagination';
 import {
     Table,
     TableBody,
@@ -27,7 +27,7 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-} from "@/components/ui/table";
+} from '@/components/ui/table';
 
 type Product = {
     id: number;
@@ -53,14 +53,14 @@ interface Props {
 }
 
 const formatRupiah = (value: number) =>
-    new Intl.NumberFormat("id-ID", {
-        style: "currency",
-        currency: "IDR",
+    new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
         maximumFractionDigits: 0,
     }).format(value);
 
 export default function Index({ products, filters }: Props) {
-    const [search, setSearch] = useState(filters.search ?? "");
+    const [search, setSearch] = useState(filters.search ?? '');
 
     const goToPage = (e: MouseEvent, url: string | null) => {
         e.preventDefault();
@@ -98,7 +98,7 @@ export default function Index({ products, filters }: Props) {
                                         setSearch(value);
 
                                         router.get(
-                                            "/products",
+                                            '/products',
                                             { search: value },
                                             {
                                                 preserveState: true,
@@ -201,7 +201,7 @@ export default function Index({ products, filters }: Props) {
 
                         <div className="flex items-center justify-between">
                             <p className="text-sm text-muted-foreground">
-                                Halaman {products.current_page} dari{" "}
+                                Halaman {products.current_page} dari{' '}
                                 {products.last_page}
                             </p>
 
@@ -209,14 +209,14 @@ export default function Index({ products, filters }: Props) {
                                 <PaginationContent>
                                     <PaginationItem>
                                         <PaginationPrevious
-                                            href={products.prev_page_url ?? "#"}
+                                            href={products.prev_page_url ?? '#'}
                                             aria-disabled={
                                                 !products.prev_page_url
                                             }
                                             className={
                                                 !products.prev_page_url
-                                                    ? "pointer-events-none opacity-50"
-                                                    : ""
+                                                    ? 'pointer-events-none opacity-50'
+                                                    : ''
                                             }
                                             onClick={(e) =>
                                                 goToPage(
@@ -228,14 +228,14 @@ export default function Index({ products, filters }: Props) {
                                     </PaginationItem>
                                     <PaginationItem>
                                         <PaginationNext
-                                            href={products.next_page_url ?? "#"}
+                                            href={products.next_page_url ?? '#'}
                                             aria-disabled={
                                                 !products.next_page_url
                                             }
                                             className={
                                                 !products.next_page_url
-                                                    ? "pointer-events-none opacity-50"
-                                                    : ""
+                                                    ? 'pointer-events-none opacity-50'
+                                                    : ''
                                             }
                                             onClick={(e) =>
                                                 goToPage(
@@ -258,8 +258,8 @@ export default function Index({ products, filters }: Props) {
 Index.layout = {
     breadcrumbs: [
         {
-            title: "Products Management",
-            href: "/products",
+            title: 'Products Management',
+            href: '/products',
         },
     ],
 };

@@ -1,4 +1,4 @@
-import { router } from "@inertiajs/react";
+import { router } from '@inertiajs/react';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -9,9 +9,9 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
     AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
-import { showErrorToast, showLoadingToast } from "@/hooks/use-flash-toast";
+} from '@/components/ui/alert-dialog';
+import { Button } from '@/components/ui/button';
+import { showErrorToast, showLoadingToast } from '@/hooks/use-flash-toast';
 
 interface Props {
     productId: number;
@@ -20,8 +20,8 @@ interface Props {
 export default function DeleteProductButton({ productId }: Props) {
     const handleDelete = () => {
         router.delete(`/products/${productId}`, {
-            onStart: () => showLoadingToast("Menghapus product..."),
-            onError: () => showErrorToast("Gagal menghapus product"),
+            onStart: () => showLoadingToast('Menghapus product...'),
+            onError: () => showErrorToast('Gagal menghapus product'),
         });
     };
 

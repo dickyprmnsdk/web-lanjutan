@@ -1,17 +1,17 @@
-import { Head, Link, useForm } from "@inertiajs/react";
-import type { FormEvent } from "react";
-import { Button } from "@/components/ui/button";
-import { showErrorToast, showLoadingToast } from "@/hooks/use-flash-toast";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Head, Link, useForm } from '@inertiajs/react';
+import type { FormEvent } from 'react';
+import { Button } from '@/components/ui/button';
+import { showErrorToast, showLoadingToast } from '@/hooks/use-flash-toast';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from "@/components/ui/select";
+} from '@/components/ui/select';
 
 interface Props {
     user: {
@@ -26,7 +26,7 @@ export default function Edit({ user }: Props) {
     const { data, setData, put, processing, errors, reset } = useForm({
         name: user.name,
         email: user.email,
-        password: "",
+        password: '',
         role: user.role,
     });
 
@@ -34,8 +34,8 @@ export default function Edit({ user }: Props) {
         e.preventDefault();
 
         put(`/users/${user.id}`, {
-            onStart: () => showLoadingToast("Memperbarui user..."),
-            onError: () => showErrorToast("Periksa kembali isian form"),
+            onStart: () => showLoadingToast('Memperbarui user...'),
+            onError: () => showErrorToast('Periksa kembali isian form'),
         });
     };
 
@@ -67,7 +67,7 @@ export default function Edit({ user }: Props) {
                                     className="h-9 rounded-md"
                                     value={data.name}
                                     onChange={(e) =>
-                                        setData("name", e.target.value)
+                                        setData('name', e.target.value)
                                     }
                                 />
                                 {errors.name && (
@@ -84,7 +84,7 @@ export default function Edit({ user }: Props) {
                                     type="email"
                                     value={data.email}
                                     onChange={(e) =>
-                                        setData("email", e.target.value)
+                                        setData('email', e.target.value)
                                     }
                                 />
                                 {errors.email && (
@@ -102,7 +102,7 @@ export default function Edit({ user }: Props) {
                                     placeholder="Kosongkan jika tidak ingin mengubah password"
                                     value={data.password}
                                     onChange={(e) =>
-                                        setData("password", e.target.value)
+                                        setData('password', e.target.value)
                                     }
                                 />
                                 {errors.password && (
@@ -117,7 +117,7 @@ export default function Edit({ user }: Props) {
                                 <Select
                                     value={data.role}
                                     onValueChange={(value) =>
-                                        setData("role", value)
+                                        setData('role', value)
                                     }
                                 >
                                     <SelectTrigger className="h-9! w-full rounded-md">
@@ -170,12 +170,12 @@ export default function Edit({ user }: Props) {
 Edit.layout = {
     breadcrumbs: [
         {
-            title: "Users Management",
-            href: "/users",
+            title: 'Users Management',
+            href: '/users',
         },
         {
-            title: "Edit User",
-            href: "#",
+            title: 'Edit User',
+            href: '#',
         },
     ],
 };

@@ -1,32 +1,32 @@
-import { Head, Link, useForm } from "@inertiajs/react";
-import type { FormEvent } from "react";
-import { Button } from "@/components/ui/button";
-import { showErrorToast, showLoadingToast } from "@/hooks/use-flash-toast";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Head, Link, useForm } from '@inertiajs/react';
+import type { FormEvent } from 'react';
+import { Button } from '@/components/ui/button';
+import { showErrorToast, showLoadingToast } from '@/hooks/use-flash-toast';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from "@/components/ui/select";
+} from '@/components/ui/select';
 
 export default function Create() {
     const { data, setData, post, processing, errors, reset } = useForm({
-        name: "",
-        email: "",
-        password: "",
-        role: "",
+        name: '',
+        email: '',
+        password: '',
+        role: '',
     });
 
     const submit = (e: FormEvent) => {
         e.preventDefault();
 
-        post("/users", {
-            onStart: () => showLoadingToast("Menyimpan user..."),
-            onError: () => showErrorToast("Periksa kembali isian form"),
+        post('/users', {
+            onStart: () => showLoadingToast('Menyimpan user...'),
+            onError: () => showErrorToast('Periksa kembali isian form'),
         });
     };
 
@@ -58,7 +58,7 @@ export default function Create() {
                                     className="h-9 rounded-md"
                                     value={data.name}
                                     onChange={(e) =>
-                                        setData("name", e.target.value)
+                                        setData('name', e.target.value)
                                     }
                                 />
                                 {errors.name && (
@@ -75,7 +75,7 @@ export default function Create() {
                                     type="email"
                                     value={data.email}
                                     onChange={(e) =>
-                                        setData("email", e.target.value)
+                                        setData('email', e.target.value)
                                     }
                                 />
                                 {errors.email && (
@@ -92,7 +92,7 @@ export default function Create() {
                                     type="password"
                                     value={data.password}
                                     onChange={(e) =>
-                                        setData("password", e.target.value)
+                                        setData('password', e.target.value)
                                     }
                                 />
                                 {errors.password && (
@@ -107,7 +107,7 @@ export default function Create() {
                                 <Select
                                     value={data.role}
                                     onValueChange={(value) =>
-                                        setData("role", value)
+                                        setData('role', value)
                                     }
                                 >
                                     <SelectTrigger className="h-9! w-full rounded-md">
@@ -160,12 +160,12 @@ export default function Create() {
 Create.layout = {
     breadcrumbs: [
         {
-            title: "Users Management",
-            href: "/users",
+            title: 'Users Management',
+            href: '/users',
         },
         {
-            title: "Tambah User",
-            href: "/users/create",
+            title: 'Tambah User',
+            href: '/users/create',
         },
     ],
 };
